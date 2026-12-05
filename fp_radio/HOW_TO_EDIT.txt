@@ -1,0 +1,32 @@
+The Nest radio
+==============
+
+GTA's normal radio stations play in cars by default.
+
+The Nest Radio is a custom station on the same radio wheel
+(it uses the Self Radio slot). It plays YOUR songs.
+
+Players open settings with /radio, /nestradio, or F4
+(they can rebind the key in Settings > Key Bindings > FiveM).
+In that menu they can turn Nest Radio on or off, turn Streamer
+Mode on (mutes GTA radio for them; only Nest plays), and set
+volume. Those choices are saved per player.
+
+Add your songs (ElCrow):
+    1. Copy your mp3s into  html\songs\elcrow
+    2. Restart the server, or in txAdmin:  restart fp_radio
+    3. Get in a car, tune to The Nest Radio on the wheel,
+       or press F4 / type /radio and pick "Tune to The Nest Radio"
+
+Add royalty-free songs the same way, in  html\songs\royaltyfree
+
+Supported files: .mp3, .ogg, .wav, .m4a, .flac
+The file name becomes the song title.
+
+If the folders are empty, players see "No songs yet".
+
+Force-mute GTA radio for everyone (optional):
+    In config.lua, set   Config.VanillaRadio = false
+    Then Restart the server.
+    Most of the time you should leave it true, and let
+    streamers use Streamer Mode themselves.

@@ -1,0 +1,38 @@
+fp_unstuck — player /unstuck command
+====================================
+
+Any player can type /unstuck or /stuck to get out of the map or a
+flipped vehicle. It is not a teleport-anywhere command.
+
+How it works
+------------
+1. The player stands still and types /unstuck (or /stuck).
+2. A 5-second progress bar runs. Moving or taking damage cancels it.
+3. On foot, they are moved to the nearest safe ground, no farther
+   than 150 meters.
+4. In a vehicle, the vehicle is set upright on the nearest road
+   with the player still inside.
+5. Inside a qbx_properties house or apartment, it uses the official
+   property exit and puts them at the front door.
+
+It is blocked while dead or downed, while handcuffed, while in jail,
+or within 60 seconds of shooting or being shot. There is a 3-minute
+cooldown. Admins skip the cooldown only.
+
+/clearstuckprops (from illenium-appearance) is separate: it only
+removes objects stuck to the character, and does not move anyone.
+
+Changing the timers
+-------------------
+Open config.lua and edit the numbers. Save, then in the txAdmin
+Live Console run:
+
+    refresh
+    ensure fp_unstuck
+
+A full server restart also applies the change.
+
+Starting it the first time (no full restart needed):
+
+    refresh
+    ensure fp_unstuck

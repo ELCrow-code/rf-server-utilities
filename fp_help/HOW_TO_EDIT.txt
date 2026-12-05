@@ -1,0 +1,67 @@
+fp_help — player /help menu
+===========================
+
+This resource shows a menu of PLAYER commands and keybinds when someone
+types /help or /commands. Admin and ACE-restricted commands are left out
+on purpose.
+
+Opening the menu
+----------------
+Type /help or /commands in chat. There is no keybind by default (so we
+do not steal a key). Players can bind it themselves in GTA Settings >
+Key Bindings > FiveM if they want.
+
+Editing the list
+----------------
+1. Open config.lua.
+2. Add, remove, or rewrite entries under Config.Categories.
+3. Each entry can have:
+     command     = 'loans'          (no slash)
+     key         = 'L'              (default bind; players may have changed it)
+     description = 'plain English'
+     run         = true             (optional: running it from the menu types the command)
+   Use run only for safe commands that take no extra text (like /loans, /xp, /phone).
+   Do not set run on /report, /me, /911, or anything that needs an argument.
+4. To show a category only to certain jobs, set:
+     jobs = { types = { 'leo' }, names = { 'police', 'bcso', 'sasp' } }
+   EMS uses types = { 'ems' }.
+5. Save the file. An admin should run in the server console:
+     refresh
+     ensure fp_help
+   A full server restart also works, but is not required if only this
+   resource or config.lua changed.
+
+What not to add
+---------------
+Do not add commands that use restricted = 'group.admin' (or other ACE
+groups), or our admin tools such as /givexp, /setcredit, /spots, /build,
+/car, /dv, /tpm, and similar. If you are not sure a command is for every
+player, leave it out.
+
+Renaming the command
+--------------------
+Config.Command is 'help'. Config.Aliases lists 'commands'. If another
+resource later claims /help, change Config.Command (and the chat
+suggestion in client/main.lua) and restart fp_help.
+
+Keybinds in this list
+---------------------
+These were checked against this server's configs (November 2026):
+  L lock/unlock, H search keys / hotwire, P engine on/off, F7 change
+  seats, B seatbelt, F6 point, J hands up, F5 emote menu, M phone,
+  TAB inventory, K trunk/glovebox, F1 hotbar, I HUD menu, HOME
+  scoreboard, O dispatch (police), F9 LVC menu (police), G sirens
+  (police, emergency vehicle with lights on), Left Alt target (do not
+  change this), Caps Lock radio push-to-talk, Z radial, = talk-radio
+  menu, Y cruise control, ] emote particle effects.
+Players can rebind keys in Settings, so treat keys as the defaults.
+FiveM remembers each player's binds. New default keys only apply to
+players who have never set that bind; everyone else must rebind or
+reset it in Settings.
+
+Files
+-----
+  config.lua        the list you edit
+  client/main.lua   the menu
+  server/main.lua   /help and /commands (no restriction)
+  fxmanifest.lua    resource manifest

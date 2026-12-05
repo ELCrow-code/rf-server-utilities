@@ -1,0 +1,127 @@
+The Nest loading screen
+=======================
+
+Players see this screen when they join the server. After you change
+anything, restart the server (or run this in the txAdmin console)
+and reconnect — the loading screen only appears when you join:
+
+    restart fp_loadscreen
+
+
+1. PATCH NOTES  (the panel on the left)
+---------------------------------------
+Open this file with Notepad (or any text editor):
+
+    resources\[fp]\fp_loadscreen\html\patchnotes.json
+
+That is the only file you need for the "Latest Patch Notes" list.
+A short how-to is also at the top of that file (the "_howTo" line,
+which is not shown on the screen).
+
+- Change "title" and "date" at the top if you want.
+- Each group has a "heading" and a list of "items" (one line each).
+- Add a new group by copying a whole { "heading": ..., "items": [...] }
+  block, including the commas between groups.
+- Add a new line by adding a new quoted sentence in the "items" list,
+  with a comma after every line except the last one in that list.
+- Delete a group or a line by removing it. Watch the commas: there
+  should be a comma between items, and none after the last one.
+
+The panel scrolls on its own, and players can also scroll it with
+the mouse. After you save, restart fp_loadscreen and reconnect.
+
+If the panel is empty or shows an error, check for a missing comma
+or a missing quote in the JSON file. You can paste the file into
+https://jsonlint.com to find the typo.
+
+2. NEW PLAYER GUIDE  (the panel on the right)
+---------------------------------------------
+Open this file with Notepad (or any text editor):
+
+    resources\[fp]\fp_loadscreen\html\starter.json
+
+That file fills the "New to The Nest?" panel (keys, civilian work,
+crime, jobs, and loans). The same comma and quote rules as
+patchnotes.json apply. You can add or rewrite tabs, headings,
+key/action pairs, and bullet lines.
+
+To hide the panel, in config.js set:
+
+    showStarterGuide: false,
+
+After you save, restart fp_loadscreen and reconnect.
+
+
+3. NAME, COLORS, MUSIC, QR, AND TIPS
+------------------------------------
+The other settings are in:
+
+    resources\[fp]\fp_loadscreen\html\config.js
+
+Open it with Notepad. Each setting has a comment above it.
+
+To change the server name or the subtitle, edit serverName and
+subtitle.
+
+To change the orange highlight color, edit primaryColor.
+
+To hide the patch-notes panel:  showPatchNotes: false,
+To hide the fire animation:     showFire: false,
+To hide the falling bullets:    showBullets: false,
+To hide the Discord QR:         showDiscordQR: false,
+To hide the starter guide:      showStarterGuide: false,
+
+To play music (use your own tracks or royalty-free music only):
+    1. Copy the song into the html folder and name it music.mp3
+    2. In config.js, set  music: 'music.mp3',
+    3. Restart and reconnect.
+
+To use your own background picture instead of (or behind) the
+animated fire, copy it into the html folder as bg.jpg and set
+backgroundImage: 'bg.jpg',
+
+
+4. DISCORD QR
+-------------
+The QR in the top-right corner uses html\qr-discord.png, which is
+the invite to  discord.gg/YOUR-INVITE. To replace it, copy a new
+PNG into the html folder as qr-discord.png (or change discordQR
+in config.js to another filename). Edit discordQRLabel and
+discordQRUrl for the caption.
+
+The older qr-connect.png and qr-address.png files may still be in
+the html folder. They are unused and can be left alone.
+
+
+5. THE NEST IMAGE AND FIRE
+--------------------------
+The burning nest in the center is html\nest.png. The animated fire
+around it is drawn by the page (it is not a giant GIF), and it is
+set to stay off the nest artwork. A few falling bullets use
+html\b0.png through html\b3.png. You do not need to edit those
+unless you want to replace the art.
+
+The fire, the nest, the QR, the patch notes, and the loading bar
+are laid out so they should not overlap. That holds at 1920x1080,
+1366x768, and 2560x1440.
+
+
+6. CLICK TO START
+-----------------
+After the game has finished loading, the screen stays up so
+players can read the patch notes and the New to The Nest? boards.
+A "Click to start" button appears at the bottom. Click it, or
+press Enter or Space, to go in. Clicking the boards or tabs does
+not start the game.
+
+To change the button wording, edit clickToStartLabel and
+clickToStartHint in html\config.js. To go back to auto-closing
+the loading screen as soon as the game is ready:
+
+    showClickToStart: false,
+
+
+The older loading screen that used to live in
+resources\[standalone]\loadscreen was removed on 2026-11-12
+(a backup is in zap-removed-20261112). This resource,
+fp_loadscreen, is the one players see.

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rank &amp; File</title>
+    <!-- FiveM Project: 2026-12-01 — renamed player-visible text to Rank & File. Use &amp; in HTML. Do not rename nest.png or #nest ids. -->
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <!-- FiveM Project: burning-nest loading screen. Edit patchnotes.json, starter.json, and config.js. Click to start is held until the player confirms. -->
+    <video id="bg-video" class="bg-media" muted loop playsinline></video>
+    <div id="bg-image" class="bg-media"></div>
+
+    <div id="ambiance"></div>
+    <canvas id="fx-back" class="fx" aria-hidden="true"></canvas>
+
+    <!-- FiveM Project: 2026-12-01 - center emblem is now rankfile_logo.png (nest.png kept on disk, unused). The element id stays "nest" so script.js and style.css still work. -->
+    <!-- FiveM Project: 2026-12-01 - center logo hidden so the background art is visible. rankfile_logo.png stays on disk; #nest-wrap is display:none in style.css. -->
+    <div id="nest-wrap">
+        <div id="nest-glow"></div>
+        <img id="nest" src="rankfile_logo.png" alt="Rank &amp; File badge" />
+    </div>
+
+    <canvas id="fx-front" class="fx" aria-hidden="true"></canvas>
+    <div class="vignette"></div>
+    <div class="grain" aria-hidden="true"></div>
+
+    <header class="brand">
+        <h1 id="server-name">Rank &amp; File</h1>
+        <p id="subtitle" class="subtitle"></p>
+    </header>
+
+    <aside id="notes" class="notes" aria-label="Welcome to Rank &amp; File"><!-- FiveM Project: patch notes panel is now the server welcome -->
+        <div class="notes-head">
+            <p class="notes-kicker">Welcome</p>
+            <h2 id="notes-title">Welcome to Rank &amp; File</h2>
+            <p id="notes-date"></p>
+        </div>
+        <div id="notes-scroll" class="notes-scroll">
+            <div id="notes-body" class="notes-body">
+                <p class="notes-loading">Loading…</p>
+            </div>
+        </div>
+    </aside>
+
+
+    <aside id="starter" class="starter" aria-label="New to Rank &amp; File?">
+        <div class="starter-head">
+            <p class="starter-kicker">Start here</p>
+            <h2 id="starter-title">New to Rank &amp; File?</h2>
+        </div>
+        <div id="starter-tabs" class="starter-tabs" role="tablist" aria-label="Starter guide sections"></div>
+        <div id="starter-body" class="starter-body">
+            <p class="notes-loading">Loading starter guide…</p>
+        </div>
+    </aside>
+
+    <aside id="discord-qr" class="discord-qr">
+        <img id="discord-qr-img" src="qr-discord.png" alt="Discord invite QR code" />
+        <span id="discord-qr-label">Scan to join our Discord</span>
+        <span id="discord-qr-url">discord.gg/YOUR-INVITE</span>
+    </aside>
+
+    <footer class="load-ui">
+        <div id="bar-wrap" class="bar-wrap">
+            <div id="bar" class="bar"></div>
+        </div>
+        <p id="percent" class="percent">0%</p>
+        <!-- FiveM Project: hidden until the session is ready; does not auto-dismiss the screen. -->
+        <button id="click-start" class="click-start" type="button" hidden>Click to start</button>
+        <p id="click-start-hint" class="click-start-hint" hidden></p>
+        <p id="tip" class="tip"></p>
+    </footer>
+
+    <button id="mute" class="mute" type="button" hidden title="Toggle music">♪</button>
+    <audio id="music" loop></audio>
+
+    <script src="config.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

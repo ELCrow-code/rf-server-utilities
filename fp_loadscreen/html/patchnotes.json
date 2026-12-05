@@ -1,0 +1,55 @@
+{
+  "_howTo": "FiveM Project: this file fills the Welcome to Rank & File panel on the loading screen (the old patch-notes panel). Edit the title, intro, headings, and items below, then save. Restart the server (or run: restart fp_loadscreen) and reconnect to see the changes. This _howTo note is not shown on the screen. Full instructions are in HOW_TO_EDIT.txt in the parent folder.",
+  "title": "Welcome to Rank & File",
+  "intro": "A casual cops vs criminals city built on Qbox. Jump in after work, pick a side, and make some stories.",
+  "groups": [
+    {
+      "heading": "New this patch (Dec 4)",
+      "items": [
+        "As the driver, scroll up to start the engine and scroll down to stop it (needs keys, same as P). Rebind in Settings > Key Bindings: Turn engine on / Turn engine off. Scroll will not swap weapons while you are driving",
+        "Burger Shot in Vespucci is now a buyable business ($350,000) with its own menu. Food spoils; restaurant food lasts longer. Owners stock the shelf, hunters sell the meat, and buns and more are at the Restaurant Wholesale dock shop (truck icon on the map)",
+        "Anyone can use a first aid kit to heal or to revive a nearby downed player. Police can revive themselves, and the armory has kits for free",
+        "Sell or transfer a house from the front door (View Property). A sale to the bank pays 60% minus any loan left. Transfers carry the loan. Starter apartments cannot be sold",
+        "In the phone Garage app, Locate now works on stored cars (waypoint to the garage) and impounded cars (the impound lot)"
+      ]
+    },
+    {
+      "heading": "New here?",
+      "items": [
+        "Hold Left Alt to interact. TAB is your inventory, M is your phone",
+        "Get an ID and a job at City Hall: /gps cityhall",
+        "Type /help for every command and key. New building waypoints: gpsmlo",
+        "Stuck? /unstuck. Need staff? /report",
+        "Full Player Guide and police/EMS applications: discord.gg/YOUR-INVITE"
+      ]
+    },
+    {
+      "heading": "Cops",
+      "items": [
+        "Join the force with an MDT, in-car radar, crime-scene tape, live dispatch calls, a Most Wanted board, and gang hideout raids"
+      ]
+    },
+    {
+      "heading": "Criminals",
+      "items": [
+        "Hit stores, the jewelry store, and banks",
+        "Boost cars on contract or strip them at the chop shop",
+        "Fight over airdrops full of dirty money, then launder it"
+      ]
+    },
+    {
+      "heading": "Civilians",
+      "items": [
+        "Work honest jobs like mining, hunting, and trucking",
+        "Buy a house, decorate it, and adopt a pet",
+        "Street race with crews on custom tracks"
+      ]
+    },
+    {
+      "heading": "The City",
+      "items": [
+        "AI crime events happen every 15 to 30 minutes and turn off when 15 or more players are online. Dispatch tags calls [AI] or [Player] so police can tell them apart"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+Royalty-Free Radio
+
+This folder is for royalty-free tracks that are safe for streamers.
+They play on The Nest Radio station (the radio wheel in a car).
+
+Drop your music files in this folder
+====================================
+
+Put .mp3 (or .ogg, .wav, .m4a, .flac) files here, then Restart the
+server — or in txAdmin run:  restart fp_radio
+
+The file name becomes the song title (you can rename the file to
+whatever you want the title to be, for example  Midnight Drive.mp3).
+
+Use only your own music or royalty-free tracks. Copyrighted songs
+can get streamers in trouble. Streamers can also turn on Streamer
+Mode in /radio, which mutes GTA radio for them.
+
+For a nicer title or a live stream URL, edit config.lua in the
+fp_radio folder (examples are already written there).
+
+This radio plays only while you are in a vehicle. Tune to
+The Nest Radio on the wheel, or open /radio (or F4).

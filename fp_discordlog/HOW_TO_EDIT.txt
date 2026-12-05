@@ -1,0 +1,51 @@
+How to edit the Discord error / report log
+==========================================
+
+The webhook URL is NOT in this folder. It is set only in server.cfg:
+
+    set fp_discord_webhook "..."
+
+That line is server-only. Do not paste the URL into config.lua, into a
+client script, into a shared file, or into a chat message.
+
+
+Turn features on or off
+-----------------------
+Edit:
+
+    resources/[fp]/fp_discordlog/config.lua
+
+Each setting has a short comment. true / false turns a feature on or off.
+
+After you save, type this in the txAdmin Live Console:
+
+    restart fp_discordlog
+
+
+What gets sent
+--------------
+* Server script / resource errors (SCRIPT ERROR, "Failed to", and the
+  word "error"), with the resource name. The same error is sent at most
+  once every 10 minutes, and at most about 10 messages per minute.
+* Player drops whose reason looks like a crash or a timeout, with the
+  player's name and the reason.
+* /report <text> from any player, with their name, server id, citizenid,
+  and map coordinates. One report per player every 60 seconds.
+
+
+If Discord is not getting messages
+----------------------------------
+1. Confirm the set fp_discord_webhook line is in server.cfg.
+2. A full server Restart is the simplest way to load that line.
+   (ensure fp_discordlog alone will not pick up a new convar from
+   server.cfg until the server is Restarted, unless you also type the
+   same set command in the Live Console first.)
+3. Check the console for "[fp_discordlog] Ready" or a warning that the
+   webhook is not set.
+
+
+Do not
+------
+* Put the webhook URL in any file except the server.cfg convar.
+* Delete this resource's ignore list if you then get spammed by harmless
+  hitch warnings. Add more ignore strings in config.lua instead.

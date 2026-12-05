@@ -1,0 +1,312 @@
+{
+  "_howTo": "FiveM Project: this file fills the New to Rank & File? panel on the loading screen. Edit the tabs, headings, key pairs, and lines below, then save. Restart fp_loadscreen and reconnect to see the changes. This _howTo note is not shown on the screen. Full instructions are in HOW_TO_EDIT.txt in the parent folder.",
+  "title": "New to Rank & File?",
+  "kicker": "Start here",
+  "tabs": [
+    {
+      "id": "start",
+      "label": "New here?",
+      "sections": [
+        {
+          "heading": "Your first five minutes",
+          "items": [
+            "1. Hold Left Alt to interact with people, doors, and objects. TAB opens your inventory, M opens your phone, and Z opens the radial menu.",
+            "2. Go to City Hall for an ID and a job. Type /gps cityhall to set a waypoint.",
+            "3. Pick a side. Civilians can work City Hall jobs, mining, or hunting. Criminals can try robberies, the chop shop, or airdrops. Police and EMS apply in Discord.",
+            "4. Type /help any time for the live list of commands and keys.",
+            "5. Stuck? Type /unstuck. Need staff? Type /report."
+          ]
+        },
+        {
+          "heading": "Want the full guide?",
+          "items": [
+            "Ask for Rank & File Player Guide in our Discord. It covers every job, crime, and location with ready-to-type /gps lines.",
+            "Discord: discord.gg/YOUR-INVITE (or scan the QR code)."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "keys",
+      "label": "Keys",
+      "sections": [
+        {
+          "heading": "Get around",
+          "pairs": [
+            [
+              "Left Alt",
+              "Hold to interact with people, doors, and objects"
+            ],
+            [
+              "TAB",
+              "Inventory"
+            ],
+            [
+              "F1",
+              "Hotbar (1–5 uses a slot)"
+            ],
+            [
+              "K",
+              "Nearby trunk, glovebox, or stash"
+            ],
+            [
+              "M",
+              "Phone (or type /phone)"
+            ],
+            [
+              "Z",
+              "Radial menu"
+            ],
+            [
+              "F5",
+              "Emotes (or type /emotemenu or /em)"
+            ],
+            [
+              "T",
+              "Chat"
+            ],
+            [
+              "J",
+              "Hands up"
+            ],
+            [
+              "U",
+              "Tackle someone close in front of you while running (E also tackles)"
+            ],
+            [
+              "Left Ctrl",
+              "Crouch"
+            ],
+            [
+              "X",
+              "Cancel an emote or a progress bar"
+            ]
+          ]
+        },
+        {
+          "heading": "Voice and radio",
+          "pairs": [
+            [
+              "N",
+              "Talk to people nearby (push-to-talk)"
+            ],
+            [
+              "Grave / `",
+              "Cycle whisper, normal, or shout (key under Esc)"
+            ],
+            [
+              "Caps Lock",
+              "Talk on a radio (if you have one)"
+            ],
+            [
+              "=",
+              "Open the talk-radio menu"
+            ],
+            [
+              "F4",
+              "Rank & File Radio settings (or type /radio)"
+            ]
+          ]
+        },
+        {
+          "heading": "Vehicles",
+          "pairs": [
+            [
+              "L",
+              "Lock or unlock a vehicle you have keys to"
+            ],
+            [
+              "P",
+              "Engine on or off. Scroll up starts it, scroll down stops it (needs keys). Rebind in Settings > Key Bindings: Turn engine on / Turn engine off. Scroll does not swap weapons while driving"
+            ],
+            [
+              "H",
+              "Search for keys / hotwire"
+            ],
+            [
+              "B",
+              "Seatbelt"
+            ],
+            [
+              "Y",
+              "Cruise control"
+            ]
+          ]
+        },
+        {
+          "heading": "Police",
+          "pairs": [
+            [
+              "O",
+              "Dispatch board"
+            ],
+            [
+              "F11",
+              "MDT (or /mdt)"
+            ],
+            [
+              "F9",
+              "Lights and sirens"
+            ],
+            [
+              "F6",
+              "Speed radar (in a police car)"
+            ],
+            [
+              "F12",
+              "Radar key list"
+            ],
+            [
+              "/tape",
+              "Crime-scene tape (police and EMS)"
+            ],
+            [
+              "/raid",
+              "Sergeant or higher on duty: plan a gang hideout raid"
+            ]
+          ]
+        },
+        {
+          "heading": "Useful commands",
+          "items": [
+            "/hud — customize your HUD",
+            "/gps cityhall — set a waypoint. Type /gps for place names, /gps clear to remove one.",
+            "/unstuck — if you are stuck in the map or a flipped vehicle",
+            "/help — live list of commands and keys (same as /commands)",
+            "/report — send a report to staff",
+            "/hunting — your hunting level and talents",
+            "/gpsmlo — list waypoint commands for the new buildings (gpslodge, gpsrockford, gpshospital, gpshouse1 to gpshouse6)",
+            "/wantedgps and /evidencegps — waypoints to the Most Wanted board and the police evidence room",
+            "/loans — bank, cash, credit, and loans",
+            "F8 — FiveM console",
+            "You can rebind keys in Settings > Key Bindings > FiveM."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "civilian",
+      "label": "Civilian",
+      "sections": [
+        {
+          "heading": "Make money legally",
+          "items": [
+            "Start at City Hall (the City Services blip). Type /gps cityhall",
+            "Take a job from the menu: Bus, Garbage, Taxi, Towing, Trucker, Mechanic, Reporter, Hotdog, Vineyard, Real Estate, or Vehicle Dealer. Judge and Lawyer are on that list too.",
+            "You always start at the lowest rank. Paychecks go to your bank every 10 minutes while you are on duty."
+          ]
+        },
+        {
+          "heading": "Other legal work",
+          "items": [
+            "Trucker is forklift work at the LS docks. /gps trucker",
+            "Scrap yard in the desert: /gps scrapyard — a car list arrives in your phone Mail app. Deliver those cars for crafting materials.",
+            "Recycle Center: /gps recycle — clock in and sort packages.",
+            "Diving: buy Diving Gear at YouTool, collect coral, and sell it at Del Perro pier. /gps diving"
+          ]
+        },
+        {
+          "heading": "Outdoors and fun",
+          "items": [
+            "Mining: buy a pickaxe or gold pan at the Mine Shaft store. /gps -594.96 2091.30. Sell ore at the Foundry. /gps 1090.18 -1999.51",
+            "Hunting: buy a Skinning Knife at Hunting Supplies in Paleto. /gps -673.90 5838.07. The shop is a new cabin with a counter. Skin animals in the marked zones and sell to the buyer inside, behind the counter.",
+            "Pets: the Pet Shop is on Route 68 near Harmony. /gps 561.27 2740.83. Press ] for the pet menu.",
+            "Racing: buy a Racing GPS at a 24/7 or YouTool to race, build tracks, and see leaderboards."
+          ]
+        },
+        {
+          "heading": "New places",
+          "items": [
+            "Hunting shop: a cabin near Paleto with a swinging door, a counter, and stocked shelves. /gpslodge",
+            "Rockford Plaza unit: a business space in Burton with a kitchen. Stoves and storage work for anyone for now. It is not for sale yet. /gpsrockford",
+            "Paleto hospital: a public hospital in Paleto Bay. /gpshospital",
+            "West Vinewood walk-in houses on Ace Jones Dr and Mad Wayne Thunder Dr, including the mansion: buy one in the Keys phone app, For sale tab ($125,000 each). /gpshouse1 to /gpshouse6",
+            "Burger Shot in Vespucci is a buyable business ($350,000) with its own menu. Owners stock the shelf; hunters sell the meat; buns and more are at Restaurant Wholesale on the Elysian Island docks (truck icon). /gpsburger",
+            "Type /gpsmlo to list all of these. They only set a waypoint; they do not teleport you."
+          ]
+        },
+        {
+          "heading": "Police and EMS",
+          "items": [
+            "Those jobs are not on the City Hall list. See Jobs & Loans.",
+            "Anyone can use a first aid kit to heal or to revive a nearby downed player. Police can revive themselves with one, and the armory has kits for free."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "crime",
+      "label": "Crime",
+      "sections": [
+        {
+          "heading": "Illegal ways to earn",
+          "items": [
+            "Cops often get alerts. AI cops can respond even when no officers are on duty."
+          ]
+        },
+        {
+          "heading": "Robberies",
+          "items": [
+            "Stores: lockpick a 24/7, LTD, or liquor register. Safes pay more.",
+            "House robberies only work at night and need 1 on-duty officer.",
+            "Vangelico jewelry, Fleeca banks, Paleto Bank, Pacific Standard, and armored trucks need on-duty officers and tools from the Black Market.",
+            "Sell jewelry and gold at the pawnshop. /gps pawnshop"
+          ]
+        },
+        {
+          "heading": "Drugs, gangs, and more",
+          "items": [
+            "Grow weed, use the meth and coke labs, pack bricks, corner-sell from the Z radial menu, or deliver bricks for Ricky or Jay.",
+            "Chop shop: request a job at the El Burro Heights scrapyard, steal the car, and strip it for parts. /gps 1533.15 -2093.85",
+            "Airdrops: a crate drops outside the city every hour or two when 4 or more players are on. Press E to crack it for dirty money, some clean cash, and rare gear.",
+            "Car boosting needs a rare Boosting Unit item.",
+            "Wash dirty money (black_money) in the alley behind the Vanilla Unicorn. You get 70% back as clean cash, and cops may be tipped off. /gps 106.24 -1280.32",
+            "If you are in a gang, type /gangmission for a delivery, a turf hold, or a van steal.",
+            "Street dice: /streetdice"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "jobs",
+      "label": "Jobs & Loans",
+      "sections": [
+        {
+          "heading": "How to get a job",
+          "items": [
+            "Most jobs: walk up at City Hall / City Services. /gps cityhall — free to take or leave.",
+            "Police (LSPD, BCSO, or SASP) and EMS are hire-only. Apply in Discord (scan the QR) or in roleplay. A boss can hire you in game.",
+            "Type /job to see your current job. The Career app on your phone is a read-only summary of your job, money, credit, and loans."
+          ]
+        },
+        {
+          "heading": "Car loans",
+          "items": [
+            "Finance a car at the PDM finance desk. /gps pdm",
+            "5% down (more if your credit is low), up to 24 payments, due every 24 hours of play. Missed payments can get the car taken back."
+          ]
+        },
+        {
+          "heading": "House loans",
+          "items": [
+            "At a property door, press E and choose Finance.",
+            "You can also buy a home from the Keys phone app, For sale tab. Doors on those homes are locked to the owner and keyholders.",
+            "10% down, plus 5% interest, split into 16 payments every 75 minutes of play. After 6 missed payments in a row, the house can be repossessed.",
+            "Sell a house back to the bank (60% of the price, minus any loan) or transfer it to a nearby player from the front door, under View Property. Any remaining loan moves with a transfer. The stash and house garage must be empty first. Starter apartments and rentals cannot be sold."
+          ]
+        },
+        {
+          "heading": "Credit and payments",
+          "items": [
+            "Credit starts at 600 (range 300 to 850). New characters have a $75,000 loan limit.",
+            "A missed payment costs 15 credit. A repossession costs 100.",
+            "Low credit raises the down payment (up to 50%).",
+            "Pay early any time with /loans or the Bank app. You can have up to 5 loans at once.",
+            "LS Customs repairs and upgrades can also be financed; those are not repossessed.",
+            "Payments come out of your bank automatically, but only while you are in the city."
+          ]
+        }
+      ]
+    }
+  ]
+}
