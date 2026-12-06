@@ -89,7 +89,11 @@ function startWatch(gen) {
             lastMove = Date.now();
             started = true;
         } else if (started && Date.now() - lastMove > 4000) {
-            send('ended');
+            // FiveM Project: only treat a stall as the end of the song if
+            // duration is unknown, or we are already in the last second
+            if (dur <= 0 || t >= Math.max(0, dur - 1.0)) {
+                send('ended');
+            }
         }
     }, 400);
 }
