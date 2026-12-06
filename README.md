@@ -1,6 +1,6 @@
 # Rank & File: server utilities and UI
 
-Loading screen, help menu, player menu, Discord error log, custom radio, unstuck command, character-creation back-out, scroll-wheel engine, visible armor vest and repair kits.
+Loading screen, help menu, player menu, Discord error log, custom radio, unstuck command, character-creation back-out, scroll-wheel engine, visible armor vest, repair kits, and a /sling menu with presets and sliders.
 
 Part of the Rank & File ("The Nest") FiveM server, built on Qbox. Lua 5.4 resources using ox_lib, ox_inventory, ox_target, oxmysql and qbx_core.
 
@@ -16,6 +16,7 @@ Part of the Rank & File ("The Nest") FiveM server, built on Qbox. Lua 5.4 resour
 | `fp_engineScroll` | Scroll up starts the engine, scroll down stops it. Driver only. Rebind in Settings > Key Bindings. | - | `qbx_core`, `qbx_vehiclekeys` |
 | `fp_armorvest` | visible vest when the armour item is used | - | - |
 | `fp_repairkit` | roadside repair kits for everyone | - | `ox_inventory`, `ox_lib`, `qbx_core` |
+| `fp_slingmenu` | Replaces `/sling` with one-click presets and fine-tune sliders for force-sling | `/sling` | `ox_lib`, `force-sling` |
 
 ## Install
 
