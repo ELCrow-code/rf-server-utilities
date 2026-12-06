@@ -43,7 +43,9 @@ local function listFiles(folder)
 end
 
 local function songSrc(folder, file)
-    return ('nui://%s/html/songs/%s/%s'):format(GetCurrentResourceName(), folder, urlEncode(file))
+    -- FiveM Project: path relative to html/index.html so CEF loads it from the
+    -- cfx-nui origin. nui:// URLs were dropping playback after a couple of tracks.
+    return ('songs/%s/%s'):format(folder, urlEncode(file))
 end
 
 local function prettyTitle(file)

@@ -25,6 +25,9 @@ local nestSoftTuned = false
 local softTuneAtStation = nil
 local notifiedEmpty = false
 local lastTunedNest = false
+local playGen = 0
+local loadDeadline = 0
+local advanceDeadline = 0
 
 local RADIO_STATIONS = {
     'RADIO_01_CLASS_ROCK', 'RADIO_02_POP', 'RADIO_03_HIPHOP_NEW', 'RADIO_04_PUNK',
@@ -306,6 +309,9 @@ end
 
 local function stopPlayback()
     playing = false
+    loadDeadline = 0
+    advanceDeadline = 0
+    playGen = playGen + 1
     nui({ action = 'stop' })
 end
 
@@ -336,11 +342,15 @@ local function playCurrent()
         stopPlayback()
         return
     end
+    playGen = playGen + 1
+    loadDeadline = GetGameTimer() + 12000
+    advanceDeadline = 0
     playing = true
     nui({
         action = 'play',
         src = song.src,
         volume = volume,
+        gen = playGen,
     })
     local label = song.title or 'Unknown'
     if song.artist and song.artist ~= '' then
@@ -555,21 +565,21 @@ RegisterNetEvent('fp_radio:stations', function(list)
     end
 end)
 
-RegisterNUICallback('ended', function(_, cb)
-    cb('ok')
-    failStreak = 0
-    if playing then
-        nextTrack(1)
+-- FiveM Project: ignore stale NUI events from a previous track
+local function isCurrentGen(data)
+    local gen = tonumber(data and data.gen)
+    if not gen then return true end
+    return gen == playGen
+end
+
+local function scheduleAdvance(duration)
+    duration = tonumber(duration)
+    if duration and duration > 0 and duration < 86400 then
+        advanceDeadline = GetGameTimer() + math.floor(duration * 1000) + 1500
     end
-end)
+end
 
-RegisterNUICallback('playing', function(_, cb)
-    cb('ok')
-    failStreak = 0
-end)
-
-RegisterNUICallback('error', function(_, cb)
-    cb('ok')
+local function skipFailedTrack()
     if not playing then return end
     failStreak = failStreak + 1
     local st = stations[currentStation]
@@ -582,6 +592,39 @@ RegisterNUICallback('error', function(_, cb)
     end
     notify('A radio track failed to play. Skipping to the next one.', 'error')
     nextTrack(1)
+end
+
+RegisterNUICallback('ended', function(data, cb)
+    cb('ok')
+    if not isCurrentGen(data) then return end
+    failStreak = 0
+    loadDeadline = 0
+    advanceDeadline = 0
+    if playing then
+        nextTrack(1)
+    end
+end)
+
+RegisterNUICallback('playing', function(data, cb)
+    cb('ok')
+    if not isCurrentGen(data) then return end
+    failStreak = 0
+    loadDeadline = 0
+    scheduleAdvance(data and data.duration)
+end)
+
+RegisterNUICallback('metadata', function(data, cb)
+    cb('ok')
+    if not isCurrentGen(data) then return end
+    scheduleAdvance(data and data.duration)
+end)
+
+RegisterNUICallback('error', function(data, cb)
+    cb('ok')
+    if not isCurrentGen(data) then return end
+    loadDeadline = 0
+    advanceDeadline = 0
+    skipFailedTrack()
 end)
 
 local function volumeLabel()
@@ -866,6 +909,18 @@ CreateThread(function()
         end
         applyAmbient()
         kickOffVanillaIfNeeded()
+        -- FiveM Project: keep the playlist moving if the NUI ended/error callback never arrives
+        if playing then
+            local now = GetGameTimer()
+            if loadDeadline > 0 and now >= loadDeadline then
+                loadDeadline = 0
+                skipFailedTrack()
+            elseif advanceDeadline > 0 and now >= advanceDeadline then
+                advanceDeadline = 0
+                failStreak = 0
+                nextTrack(1)
+            end
+        end
         Wait(400)
     end
 end)
